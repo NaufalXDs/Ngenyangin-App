@@ -26,6 +26,11 @@ export default function Login() {
       return;
     }
 
+    if (!turnstileToken) {
+      setError("Please complete the Turnstile verification.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -120,7 +125,7 @@ export default function Login() {
           </form>
         </div>
 
-        <OAuthButton />
+        {/* <OAuthButton /> */}
       </div>
     </div>
   );

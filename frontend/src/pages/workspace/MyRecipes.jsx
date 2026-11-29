@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Button, Card, RecipeCreateDrawer, RecipeEditDrawer, RecipeDetailDrawer, Alert } from "@/components";
+import { Button, Card, RecipeCreateDrawer, RecipeEditDrawer, RecipeDetailDrawer, RecipeCardSkeleton, Alert } from "@/components";
 import { getMyRecipes } from "@/services/api.js";
 import {
   FaBookOpenReader,
@@ -97,9 +97,11 @@ export default function MyRecipes() {
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground py-12 text-center">
-          Loading recipes...
-        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <RecipeCardSkeleton key={i} />
+          ))}
+        </div>
       ) : filteredRecipes.length === 0 ? (
         <Card>
           <div className="text-center py-12 space-y-3">

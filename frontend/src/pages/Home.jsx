@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext.jsx";
 import { getRecipes } from "@/services/api.js";
-import { Button, RecipeCard, Alert } from "@/components";
+import { Button, RecipeCard, RecipeCardSkeleton, Alert } from "@/components";
 import {
   FaBookOpen,
   FaPlus,
@@ -117,9 +117,11 @@ export default function Home() {
         )}
 
         {loading ? (
-          <p className="text-muted-foreground py-20 text-center text-base">
-            Loading public recipes...
-          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <RecipeCardSkeleton key={i} />
+            ))}
+          </div>
         ) : recipes.length === 0 ? (
           <div className="bg-card rounded-[10px] border border-border p-16 text-center space-y-3 shadow-xs">
             <p className="text-lg font-bold text-foreground">
