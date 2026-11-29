@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   publicDir: false,
   server: {
+    host: process.env.NODE_ENV === 'production' ? '127.0.0.1' : '0.0.0.0',
     port: process.env.VITE_PORT ? Number(process.env.VITE_PORT) : 5173,
   },
   resolve: {
