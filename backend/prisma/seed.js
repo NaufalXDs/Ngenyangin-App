@@ -19,12 +19,13 @@ const adapter = new PrismaMariaDb({
 
 const prisma = new PrismaClient({ adapter });
 
+const allowedCategories = ['Main Course', 'Appetizer', 'Dessert', 'Beverage', 'Traditional'];
+
 async function main() {
-  console.log('Seeding database with 5 dummy users and 25 recipes...');
+  console.log('Seeding database with 5 dummy users and 25 recipes based on mealType...');
 
   const hashedPassword = await bcrypt.hash('12345678', 10);
 
-  // 1. Define 5 Users
   const userProfiles = [
     { email: 'dummy1@mail.com', username: 'chef_marco', name: 'Marco Italian' },
     { email: 'dummy2@mail.com', username: 'chef_siti', name: 'Siti Nusantara' },
@@ -33,7 +34,6 @@ async function main() {
     { email: 'dummy5@mail.com', username: 'chef_elena', name: 'Elena Maria' },
   ];
 
-  // 2. Fetch recipes from DummyJSON API (limit 30 to get plenty of categories)
   try {
     const response = await fetch('https://dummyjson.com/recipes?limit=30');
     const data = await response.json();
@@ -61,14 +61,20 @@ async function main() {
 
       console.log(`User ${userIndex + 1} ready: ${user.email} (ID: ${user.id})`);
 
-      // Assign 5 recipes to this user with different categories
       for (let i = 0; i < 5; i++) {
         if (recipeIndex >= apiRecipes.length) recipeIndex = 0;
         const r = apiRecipes[recipeIndex++];
 
         const ingredientsText = Array.isArray(r.ingredients) ? r.ingredients.join('\n') : r.ingredients;
         const instructionsText = Array.isArray(r.instructions) ? r.instructions.join('\n') : r.instructions;
-        const category = r.cuisine || r.mealType?.[0] || `Category-${i + 1}`;
+        
+        const rawMealType = r.mealType?.[0] || '';
+        const normalized = rawMealType.charAt(0).toUpperCase() + rawMealType.slice(1).toLowerCase();
+        
+        const category = allowedCategories.includes(normalized)
+          ? normalized
+          : allowedCategories[i % allowedCategories.length];
+
         const baseSlug = `${r.name}-${profile.name.split(' ')[0]}`
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
@@ -79,7 +85,7 @@ async function main() {
           data: {
             title: `${r.name} (${profile.name.split(' ')[0]})`,
             slug,
-            description: `An exquisite ${category} dish crafted by ${profile.name}. Perfect for food lovers!`,
+            description: `An exquisite recipe based on mealType ${category} crafted by ${profile.name}.`,
             ingredients: ingredientsText,
             instructions: instructionsText,
             category: category,
@@ -89,11 +95,11 @@ async function main() {
           },
         });
 
-        console.log(`   -> Created recipe: ${r.name} [Category: ${category}] for ${profile.name}`);
+        console.log(`   -> Created recipe: ${r.name} [MealType/Category: ${category}] for ${profile.name}`);
       }
     }
 
-    console.log('Seeding of 5 users and 25 recipes completed successfully!');
+    console.log('Seeding completed successfully using mealType mapping!');
   } catch (err) {
     console.error('Failed to fetch and seed recipes from API:', err.message);
   }
