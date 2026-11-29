@@ -1,17 +1,20 @@
 services:
+
   mariadb:
     image: mariadb:10.11
     container_name: ngenyangin_mariadb
-    restart: always
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
     environment:
-      MARIADB_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
-      MARIADB_DATABASE: ${DATABASE_DATABASE}
-      MARIADB_PASSWORD: ${DATABASE_PASSWORD}
-      MARIADB_USER: ${DATABASE_USER}
+      - MARIADB_ROOT_PASSWORD=${DATABASE_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${DATABASE_DATABASE}
+      - MARIADB_PASSWORD=${DATABASE_PASSWORD}
+      - MARIADB_USER=${DATABASE_USER}
     ports:
-      - "${DATABASE_PORT:-3306}:3306"
+      - "3306:3306"
     volumes:
-      - mariadb_data:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql:Z
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -19,31 +22,56 @@ services:
       retries: 5
       start_period: 30s
 
-  garage:
-    image: dxflrs/garage:99923a87182ae9252b421dda65c935b9c06b1444
-    container_name: ngenyangin_garage
-    env_file: .env
-    ports:
-      - "3900:3900"
-    volumes:
-      - ./garage.toml:/etc/garage.toml:ro
-      - garage_meta:/var/lib/garage/meta
-      - garage_data:/var/lib/garage/data
-    restart: unless-stopped
-
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: ngenyangin_phpmyadmin
-    restart: always
-    environment:
-      PMA_HOST: mariadb
-      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+      image: phpmyadmin/phpmyadmin
+      container_name: ngenyangin_phpmyadmin
+      restart: always
+      environment:
+        PMA_HOST: mariadb
+        MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+      ports:  
+        - "8080:80"
+      depends_on:
+        - mariadb
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ngenyangin_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
     ports:
-      - "8080:80"
+      - "3000:3000"
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-}
+        - VITE_TURNSTILE_SITE_KEY=${VITE_TURNSTILE_SITE_KEY}
+    container_name: ngenyangin_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: ngenyangin_tunnel
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: tunnel --no-autoupdate run --token ${CF_TOKEN}
+    depends_on:
+      - frontend
+      - backend
 
 volumes:
   mariadb_data:
-  garage_data:
-  garage_meta:
