@@ -5,7 +5,7 @@ services:
     container_name: ngenyangin_mariadb
     restart: unless-stopped
     env_file:
-      - ./backend/.env.production
+      - ./backend/.env
     environment:
       - MARIADB_ROOT_PASSWORD=${DATABASE_ROOT_PASSWORD}
       - MARIADB_DATABASE=${DATABASE_DATABASE}
@@ -41,7 +41,7 @@ services:
     container_name: ngenyangin_backend
     restart: unless-stopped
     env_file:
-      - ./backend/.env.production
+      - ./backend/.env
     ports:
       - "3000:3000"
     depends_on:

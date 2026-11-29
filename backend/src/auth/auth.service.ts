@@ -13,6 +13,10 @@ export class AuthService {
     const turnstileSecret = process.env.Turnstile_SECRET_KEY || process.env.TURNSTILE_SECRET_KEY;
     if (!turnstileSecret) return;
 
+    if (turnstileSecret.startsWith('1x00000000000000000000')) {
+      return;
+    }
+
     if (!token) {
       throw new BadRequestException('Turnstile verification required');
     }
