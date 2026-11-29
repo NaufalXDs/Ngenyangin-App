@@ -32,7 +32,6 @@ export class AuthService {
       }
     } catch (err) {
       if (err instanceof BadRequestException) throw err;
-      if (turnstileSecret.startsWith('1x00000000000000000000')) return;
       throw new BadRequestException('Turnstile verification error');
     }
   }

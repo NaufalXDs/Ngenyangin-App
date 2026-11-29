@@ -5,10 +5,7 @@ export default function TurnstileWidget({ onVerify, siteKey }) {
   const widgetIdRef = useRef(null);
 
   const resolvedSiteKey =
-    siteKey ||
-    import.meta.env.VITE_TURNSTILE_SITE_KEY ||
-    import.meta.env.Turnstile_SITE_KEY ||
-    "1x00000000000000000000AA";
+    siteKey || import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
   useEffect(() => {
     const renderWidget = () => {
