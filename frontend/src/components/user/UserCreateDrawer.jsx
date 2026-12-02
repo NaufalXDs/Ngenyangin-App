@@ -32,7 +32,6 @@ export default function UserCreateDrawer({ isOpen, onClose, onSuccess }) {
       setLoading(false);
       onSuccess?.();
       onClose();
-      // Reset form
       setName("");
       setUsername("");
       setEmail("");

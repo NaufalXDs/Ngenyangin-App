@@ -20,7 +20,6 @@ export default function NavbarSearch() {
   const [loading, setLoading] = useState(false);
   const [hasFetched, setHasFetched] = useState(false);
 
-  // Lazy prefetch approved recipes once on search focus
   const handlePrefetch = async () => {
     if (hasFetched || loading) return;
     try {
@@ -37,7 +36,6 @@ export default function NavbarSearch() {
     }
   };
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -51,7 +49,6 @@ export default function NavbarSearch() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Keyboard navigation & dismissal
   const handleKeyDown = (e) => {
     if (e.key === "Escape") {
       setIsOpen(false);
@@ -122,7 +119,7 @@ export default function NavbarSearch() {
       </div>
 
       {isOpen && trimmedQuery && (
-        <div className="absolute left-0 right-0 top-full mt-2 w-full min-w-[280px] bg-card border border-border rounded-[12px] shadow-xl z-50 overflow-hidden divide-y divide-border/60 animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="absolute left-0 right-0 top-full mt-2 w-full min-w-70 bg-card border border-border rounded-xl shadow-xl z-50 overflow-hidden divide-y divide-border/60 animate-in fade-in slide-in-from-top-1 duration-150">
           {loading && !hasFetched ? (
             <div className="p-4 text-center text-sm text-muted-foreground">
               Searching recipes...
