@@ -10,7 +10,6 @@ import { Roles } from '../auth/roles.decorator.js';
 export class RecipesController {
   constructor(private recipesService: RecipesService) {}
 
-  @SkipThrottle()
   @Get()
   async findAll(@Query('status') status: string, @Req() req: any) {
     // Optional bearer token extraction for reviewer/admin filtered queries

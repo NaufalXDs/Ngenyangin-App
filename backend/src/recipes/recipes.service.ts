@@ -142,7 +142,6 @@ export class RecipesService {
       slug = `${baseSlug || 'recipe'}-${Math.random().toString(36).substring(2, 7)}`;
     }
 
-    // Moderation rule: If regular user edits an APPROVED or REJECTED recipe, reset status to PENDING for review and clear rejection reason
     let status = recipe.status;
     let rejectionReason = recipe.rejectionReason;
     if (user.role !== 'ADMIN' && (recipe.status === 'APPROVED' || recipe.status === 'REJECTED')) {
