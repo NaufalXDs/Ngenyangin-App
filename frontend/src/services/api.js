@@ -1,6 +1,7 @@
 const RAW_API_URL = import.meta.env?.VITE_API_URL !== undefined 
   ? import.meta.env.VITE_API_URL 
   : (import.meta.env?.MODE === 'production' ? '' : 'http://localhost:3000');
+
 const API_URL = RAW_API_URL === '' 
   ? '/api/v1' 
   : (RAW_API_URL.endsWith('/api/v1') ? RAW_API_URL : `${RAW_API_URL.replace(/\/+$/, '')}/api/v1`);
@@ -13,10 +14,15 @@ export async function apiRequest(endpoint, options = {}) {
     ...options.headers,
   };
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch (err) {
+    throw new Error('Unable to connect to the server. Please check your network connection or try again later.');
+  }
 
   const text = await response.text();
   let data = null;
@@ -53,5 +59,5 @@ export const updateUserRole = (id, role) => apiRequest(`/admin/users/${id}/role`
 export const deleteUser = (id) => apiRequest(`/admin/users/${id}`, { method: 'DELETE' });
 export const getAdminRecipes = () => apiRequest('/recipes?status=ALL');
 export const getPendingRecipes = () => apiRequest('/recipes?status=PENDING');
-export const adminDeleteRecipe = (id) => apiRequest(`/recipes/${id}`, { method: 'DELETE' });
+export const deleteRecipe = (id) => apiRequest(`/recipes/${id}`, { method: 'DELETE' });
 export const adminModerateRecipe = (id, data) => apiRequest(`/recipes/${id}/moderate`, { method: 'PATCH', body: JSON.stringify(data) });
