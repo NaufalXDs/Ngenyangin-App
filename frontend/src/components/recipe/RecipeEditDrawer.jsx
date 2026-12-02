@@ -88,7 +88,6 @@ export default function RecipeEditDrawer({ isOpen, onClose, onSuccess, recipe })
 
         <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
           <div className="w-screen max-w-xl bg-card border-l border-border shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out">
-            {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/40">
               <div className="flex items-center gap-2">
                 <FaPen className="text-primary" size={18} />
@@ -106,7 +105,6 @@ export default function RecipeEditDrawer({ isOpen, onClose, onSuccess, recipe })
               </button>
             </div>
 
-            {/* Form Body */}
             <form onSubmit={handleValidateAndPromptConfirm} className="flex-1 flex flex-col overflow-hidden">
               <div className="flex-1 overflow-y-auto px-6 py-6 space-y-5">
                 {error && <Alert type="error" message={error} onClose={() => setError("")} />}
@@ -202,7 +200,7 @@ export default function RecipeEditDrawer({ isOpen, onClose, onSuccess, recipe })
                     value={ingredients}
                     onChange={(e) => setIngredients(e.target.value)}
                     placeholder="List ingredients here, one per line..."
-                    className="w-full rounded-md border border-input p-3 text-sm bg-background shadow-xs focus:outline-none focus:ring-2 focus:ring-primary font-mono text-xs"
+                    className="w-full rounded-md border border-input p-3 text-sm bg-background shadow-xs focus:outline-none focus:ring-2 focus:ring-primary font-mono"
                   />
                 </div>
 
@@ -222,7 +220,6 @@ export default function RecipeEditDrawer({ isOpen, onClose, onSuccess, recipe })
                 </div>
               </div>
 
-              {/* Footer */}
               <div className="flex items-center justify-between px-6 py-4 border-t border-border bg-muted/40">
                 <Button variant="outline" size="md" type="button" onClick={onClose}>
                   Cancel
@@ -236,7 +233,6 @@ export default function RecipeEditDrawer({ isOpen, onClose, onSuccess, recipe })
         </div>
       </div>
 
-      {/* Confirmation Modal */}
       <Modal
         isOpen={isConfirmOpen}
         onClose={() => setIsConfirmOpen(false)}

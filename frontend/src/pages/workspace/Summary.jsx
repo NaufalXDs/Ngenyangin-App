@@ -67,7 +67,6 @@ export default function WorkspaceSummary({ recipes = [] }) {
         </Card>
       </div>
 
-      {/* Performance Scorecard */}
       <Card title="Analisis Kinerja Kontribusi">
         <div className="space-y-4 py-2">
           <div className="flex justify-between items-center text-sm font-semibold">

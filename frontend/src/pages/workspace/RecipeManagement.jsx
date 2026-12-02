@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Button, Alert, Modal, Form, RecipeDetailDrawer, RecipeEditDrawer } from "@/components";
-import { getAdminRecipes, adminDeleteRecipe, moderateRecipe } from "@/services/api.js";
+import { getAdminRecipes, deleteRecipe, moderateRecipe } from "@/services/api.js";
 import {
   FaBookBookmark,
   FaMagnifyingGlass,
@@ -67,7 +67,7 @@ export default function RecipeManagement() {
     }
     try {
       setDeleteError("");
-      await adminDeleteRecipe(selectedRecipeId);
+      await deleteRecipe(selectedRecipeId);
       setSuccess("Recipe deleted successfully");
       setIsDeleteModalOpen(false);
       setSelectedRecipeId(null);
@@ -154,7 +154,6 @@ export default function RecipeManagement() {
           </div>
         </div>
 
-        {/* Status Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 pb-2">
           {[
             { key: "ALL", label: "All Recipes" },
@@ -182,7 +181,6 @@ export default function RecipeManagement() {
           })}
         </div>
 
-        {/* Recipe Table View */}
         {loading ? (
           <p className="text-muted-foreground py-12 text-center">
             Loading recipes...
@@ -308,7 +306,6 @@ export default function RecipeManagement() {
               </table>
             </div>
 
-            {/* Pagination Controls */}
             {filteredRecipes.length > 0 && (
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-border bg-card">
                 <span className="text-xs sm:text-sm text-muted-foreground">

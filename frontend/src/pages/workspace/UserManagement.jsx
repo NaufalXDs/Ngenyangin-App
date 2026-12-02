@@ -250,7 +250,6 @@ export default function UserManagement() {
               </table>
             </div>
 
-            {/* Pagination Controls */}
             {filteredUsers.length > 0 && (
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-border bg-card">
                 <span className="text-xs sm:text-sm text-muted-foreground">

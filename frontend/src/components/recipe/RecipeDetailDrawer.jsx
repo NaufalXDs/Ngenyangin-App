@@ -72,7 +72,6 @@ export default function RecipeDetailDrawer({
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
-              {/* Recipe Image Banner */}
               <div className="relative h-52 w-full rounded-xl overflow-hidden bg-muted border border-border shadow-xs">
                 <img
                   src={recipe.imageUrl || noPictureImg}
@@ -186,7 +185,6 @@ export default function RecipeDetailDrawer({
         </div>
       </div>
 
-      {/* Reject Reason Modal */}
       <Modal
         isOpen={isRejectModalOpen}
         onClose={() => setIsRejectModalOpen(false)}

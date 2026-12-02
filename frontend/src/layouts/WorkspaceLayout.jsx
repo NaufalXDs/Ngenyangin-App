@@ -67,7 +67,6 @@ export default function WorkspaceLayout({ children }) {
   return (
     <div className="flex flex-1 flex-col w-full bg-orange-50/40">
       <div className="max-w-full px-4 sm:px-8 py-3 w-full space-y-6">
-        {/* Workspace Sub-Navbar Navigation */}
         <div className="flex flex-wrap items-center gap-2.5 pb-4 border-b border-gray-200">
           {tabs
             .filter((t) => t.show)
@@ -88,7 +87,6 @@ export default function WorkspaceLayout({ children }) {
             })}
         </div>
 
-        {/* Workspace Content Area */}
         <div className="w-full">{children || <Outlet />}</div>
       </div>
     </div>

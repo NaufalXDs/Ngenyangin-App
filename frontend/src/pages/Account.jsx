@@ -76,7 +76,6 @@ export default function Account() {
   return (
     <WorkspaceLayout>
       <div className="w-full space-y-6">
-        {/* Header */}
         <div className="flex items-center gap-3">
           <div className="p-3 bg-primary text-primary-foreground rounded-xl shadow-xs">
             <FaUserGear size={24} />
@@ -102,9 +101,7 @@ export default function Account() {
           />
         )}
 
-        {/* Full Width Two-Column Layout with Equal Height */}
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 w-full items-stretch">
-          {/* Left Column: Account Information Form (2 cols) */}
           <div className="xl:col-span-2 flex flex-col">
             <Card
               title="Account Information"
@@ -190,7 +187,6 @@ export default function Account() {
             </Card>
           </div>
 
-          {/* Right Column: Profile Photo Card (1 col) */}
           <div className="xl:col-span-1 flex flex-col">
             <Card
               title="Profile Photo"

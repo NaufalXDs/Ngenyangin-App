@@ -5,7 +5,6 @@ import Home from './pages/Home.jsx';
 import RecipeDetail from './pages/RecipeDetail.jsx';
 import Login from './pages/auth/Login.jsx';
 import Register from './pages/auth/Register.jsx';
-import Summary from './pages/workspace/Summary.jsx';
 import MyRecipes from './pages/workspace/MyRecipes.jsx';
 import RecipeReview from './pages/workspace/RecipeReview.jsx';
 import UserManagement from './pages/workspace/UserManagement.jsx';
@@ -21,16 +20,14 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Auth Layout */}
           <Route element={<AuthLayout />}>
             <Route path="/auth/login" element={<Login />} />
             <Route path="/auth/register" element={<Register />} />
           </Route>
 
-          {/* App Layout */}
           <Route element={<AppLayout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/recipes/:slug" element={<RecipeDetail />} />
+            <Route path="/recipe/:slug" element={<RecipeDetail />} />
             
             <Route
               path="/workspace"
@@ -41,7 +38,6 @@ export default function App() {
               }
             />
 
-            {/* Workspace & Admin Layout Routes */}
             <Route element={<WorkspaceLayout />}>
               <Route
                 path="/workspace/summary"

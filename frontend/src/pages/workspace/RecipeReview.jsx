@@ -144,7 +144,6 @@ export default function RecipeReview() {
               }
             >
               <div className="space-y-4 pt-1">
-                {/* Recipe Image Banner */}
                 <div className="relative h-44 w-full rounded-lg overflow-hidden bg-muted border border-border shadow-xs flex items-center justify-center">
                   <img
                     src={recipe.imageUrl || noPictureImg}
@@ -156,7 +155,6 @@ export default function RecipeReview() {
                   />
                 </div>
 
-                {/* Recipe Info */}
                 <div className="flex items-center justify-between">
                   <span
                     className={`px-2.5 py-1 rounded-[8px] text-[11px] font-bold tracking-wide uppercase ${
@@ -207,7 +205,6 @@ export default function RecipeReview() {
                 </div>
               </div>
 
-              {/* Footer info & View Details button */}
               <div className="pt-3 border-t border-border flex items-center justify-end mt-auto">
                 <Button
                   variant="outline"

@@ -46,7 +46,6 @@ export default function UserCreateDrawer({ isOpen, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
@@ -54,7 +53,6 @@ export default function UserCreateDrawer({ isOpen, onClose, onSuccess }) {
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div className="w-screen max-w-md bg-card border-l border-border shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out">
-          {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-muted/40">
             <div className="flex items-center gap-2">
               <FaUserPlus className="text-primary" size={20} />
@@ -69,7 +67,6 @@ export default function UserCreateDrawer({ isOpen, onClose, onSuccess }) {
             </button>
           </div>
 
-          {/* Form Body */}
           <form onSubmit={handleSubmit} className="flex-1 flex flex-col justify-between overflow-y-auto">
             <div className="p-6 space-y-4">
               {error && <Alert type="error" message={error} onClose={() => setError("")} />}
@@ -129,7 +126,6 @@ export default function UserCreateDrawer({ isOpen, onClose, onSuccess }) {
               </div>
             </div>
 
-            {/* Footer with Bottom-Right Save Button */}
             <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-border bg-muted/40">
               <Button variant="outline" size="md" onClick={onClose} type="button">
                 Cancel

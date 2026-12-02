@@ -28,7 +28,7 @@ export default function RecipeCard({ recipe }) {
       </div>
 
       <div>
-        <Link to={`/recipes/${slug}`}>
+        <Link to={`/recipe/${slug}`}>
           <h4 className="text-lg font-bold text-[#31281F] line-clamp-1 hover:text-orange-600 transition">
             {title}
           </h4>
@@ -51,7 +51,7 @@ export default function RecipeCard({ recipe }) {
           </span>
         )}
         <Button
-          to={`/recipes/${slug}`}
+          to={`/recipe/${slug}`}
           size="md"
           variant="outline"
           className="gap-2 shadow-md"

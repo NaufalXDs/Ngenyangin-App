@@ -62,7 +62,7 @@ export default function NavbarSearch() {
   const handleSelectRecipe = (slug) => {
     setIsOpen(false);
     setQuery("");
-    navigate(`/recipes/${slug}`);
+    navigate(`/recipe/${slug}`);
   };
 
   const handleClear = () => {
@@ -70,7 +70,6 @@ export default function NavbarSearch() {
     inputRef.current?.focus();
   };
 
-  // Filter recipes in-memory
   const trimmedQuery = query.trim().toLowerCase();
   const filteredRecipes = trimmedQuery
     ? recipes
@@ -89,7 +88,6 @@ export default function NavbarSearch() {
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* Search Bar Input */}
       <div className="relative flex items-center w-full">
         <FaMagnifyingGlass
           size={16}
@@ -123,7 +121,6 @@ export default function NavbarSearch() {
         )}
       </div>
 
-      {/* Floating Dropdown */}
       {isOpen && trimmedQuery && (
         <div className="absolute left-0 right-0 top-full mt-2 w-full min-w-[280px] bg-card border border-border rounded-[12px] shadow-xl z-50 overflow-hidden divide-y divide-border/60 animate-in fade-in slide-in-from-top-1 duration-150">
           {loading && !hasFetched ? (
