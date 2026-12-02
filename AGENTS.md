@@ -63,5 +63,5 @@ All git commit messages MUST strictly follow the Conventional Commits format:
 
 ## Boundaries
 - Ask before: adding dependencies, changing `schema.prisma`, deleting files, changing role rules.
-- Never: commit `.env` or secrets, force-push, run `prisma migrate reset` on non-disposable data.
+- Never: commit `.env` or secrets, force-push, run `prisma migrate reset` on non-disposable data, or interact with Docker Compose (such as running `docker compose up`, `docker compose down`, or restarting containers) unless explicitly requested by the user.
 - Before finishing a task: run lint, tests, and build for the touched app, and perform a security review on all newly added or modified endpoints (ensuring authentication guards, role validation, self-action prevention, and input sanitization are properly enforced).
