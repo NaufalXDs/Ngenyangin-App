@@ -21,6 +21,7 @@ export { default as RecipeCardSkeleton } from './recipe/RecipeCardSkeleton.jsx';
 export { default as RecipeCreateDrawer } from './recipe/RecipeCreateDrawer.jsx';
 export { default as RecipeEditDrawer } from './recipe/RecipeEditDrawer.jsx';
 export { default as RecipeDetailDrawer } from './recipe/RecipeDetailDrawer.jsx';
+export { default as RecipeDeleteModal } from './recipe/RecipeDeleteModal.jsx';
 
 // User Components
 export { default as UserCreateDrawer } from './user/UserCreateDrawer.jsx';

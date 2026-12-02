@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Button, Card, RecipeCreateDrawer, RecipeEditDrawer, RecipeDetailDrawer, RecipeCardSkeleton, Alert } from "@/components";
-import { getMyRecipes } from "@/services/api.js";
+import { Button, Card, RecipeCreateDrawer, RecipeEditDrawer, RecipeDetailDrawer, RecipeDeleteModal, RecipeCardSkeleton, Alert } from "@/components";
+import { getMyRecipes, deleteRecipe } from "@/services/api.js";
+import { Link } from "react-router-dom";
 import {
   FaBookOpenReader,
   FaClock,
@@ -10,6 +11,8 @@ import {
   FaMagnifyingGlass,
   FaEye,
   FaPen,
+  FaTrashCan,
+  FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 import noPictureImg from "@/assets/nopicture.png";
 
@@ -23,6 +26,15 @@ export default function MyRecipes() {
   const [selectedEditRecipe, setSelectedEditRecipe] = useState(null);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [isDetailDrawerOpen, setIsDetailDrawerOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [selectedDeleteRecipe, setSelectedDeleteRecipe] = useState(null);
+  const [success, setSuccess] = useState("");
+
+  const handleDeleteRecipe = async (recipeId) => {
+    await deleteRecipe(recipeId);
+    setSuccess("Recipe deleted successfully");
+    fetchMyRecipes();
+  };
 
   useEffect(() => {
     fetchMyRecipes();
@@ -54,6 +66,9 @@ export default function MyRecipes() {
     <div className="space-y-6">
       {error && (
         <Alert type="error" message={error} onClose={() => setError("")} />
+      )}
+      {success && (
+        <Alert type="success" message={success} onClose={() => setSuccess("")} />
       )}
 
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -124,9 +139,17 @@ export default function MyRecipes() {
                   {recipe.category || "Main Course"}
                 </span>
               }
+              headerAction={
+                <Link
+                  to={`/recipe/${recipe.slug}`}
+                  title="View Recipe Detail"
+                  className="p-2 text-primary rounded-lg transition shadow-xs flex items-center justify-center"
+                >
+                  <FaArrowUpRightFromSquare size={14} />
+                </Link>
+              }
             >
               <div className="space-y-4 pt-1">
-                {/* Recipe Image Banner */}
                 <div className="relative h-44 w-full rounded-lg overflow-hidden bg-muted border border-border shadow-xs flex items-center justify-center shrink-0">
                   <img
                     src={recipe.imageUrl || noPictureImg}
@@ -197,8 +220,20 @@ export default function MyRecipes() {
 
                 <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
                   <Button
+                    variant="destructive"
+                    size="md"
+                    onClick={() => {
+                      setSelectedDeleteRecipe(recipe);
+                      setIsDeleteModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-sm"
+                  >
+                    <FaTrashCan size={12} />
+                    <span>Delete</span>
+                  </Button>
+                  <Button
                     variant="outline"
-                    size="sm"
+                    size="md"
                     onClick={() => {
                       setSelectedEditRecipe(recipe);
                       setIsEditDrawerOpen(true);
@@ -210,7 +245,7 @@ export default function MyRecipes() {
                   </Button>
                   <Button
                     variant="outline"
-                    size="sm"
+                    size="md"
                     onClick={() => {
                       setSelectedRecipe(recipe);
                       setIsDetailDrawerOpen(true);
@@ -244,6 +279,13 @@ export default function MyRecipes() {
         isOpen={isDetailDrawerOpen}
         onClose={() => setIsDetailDrawerOpen(false)}
         recipe={selectedRecipe}
+      />
+
+      <RecipeDeleteModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        recipe={selectedDeleteRecipe}
+        onDelete={handleDeleteRecipe}
       />
     </div>
   );
