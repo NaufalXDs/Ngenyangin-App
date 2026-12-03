@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext.jsx";
-import { getRecipeBySlug, moderateRecipe, deleteRecipe } from "@/services/api.js";
+import {
+  getRecipeBySlug,
+  moderateRecipe,
+  deleteRecipe,
+} from "@/services/api.js";
 import { Button, Card, Alert, RecipeDeleteModal } from "@/components";
+import NoPicture from "@/assets/nopicture.png";
+import { motion } from "framer-motion";
 import {
   FaArrowLeft,
   FaShareNodes,
@@ -51,7 +57,8 @@ export default function RecipeDetail() {
       setSuccess("");
       await moderateRecipe(recipe.id, {
         status: newStatus,
-        rejectionReason: newStatus === "REJECTED" ? "Rejected by administrator" : undefined,
+        rejectionReason:
+          newStatus === "REJECTED" ? "Rejected by administrator" : undefined,
       });
       setSuccess(`Recipe status successfully updated to ${newStatus}`);
       fetchRecipe();
@@ -80,7 +87,9 @@ export default function RecipeDetail() {
       try {
         await navigator.share({
           title: recipe.title,
-          text: recipe.description || `Check out this delicious ${recipe.title} recipe on Ngenyangin!`,
+          text:
+            recipe.description ||
+            `Check out this delicious ${recipe.title} recipe on Ngenyangin!`,
           url: window.location.href,
         });
       } catch (err) {
@@ -98,7 +107,9 @@ export default function RecipeDetail() {
       <div className="flex flex-1 items-center justify-center min-h-[60vh] bg-background">
         <div className="text-center space-y-3">
           <FaUtensils className="animate-bounce mx-auto text-primary text-3xl" />
-          <p className="text-muted-foreground font-medium text-base">Loading recipe details...</p>
+          <p className="text-muted-foreground font-medium text-base">
+            Loading recipe details...
+          </p>
         </div>
       </div>
     );
@@ -108,7 +119,11 @@ export default function RecipeDetail() {
     return (
       <div className="max-w-3xl mx-auto px-6 py-20 text-center space-y-6">
         <Alert type="error" message={error || "Recipe not found."} />
-        <Button variant="primary" onClick={() => navigate("/")} className="inline-flex items-center gap-2">
+        <Button
+          variant="primary"
+          onClick={() => navigate("/")}
+          className="inline-flex items-center gap-2"
+        >
           <FaArrowLeft /> Back to Home
         </Button>
       </div>
@@ -124,14 +139,30 @@ export default function RecipeDetail() {
     : [];
 
   const isAdmin = user && user.role === "ADMIN";
-  const isOwner = user && recipe && (recipe.authorId === user.id || recipe.author?.id === user.id);
+  const isOwner =
+    user &&
+    recipe &&
+    (recipe.authorId === user.id || recipe.author?.id === user.id);
   const canManage = isAdmin || isOwner;
 
   return (
-    <div className="flex-1 bg-background py-10 px-4 sm:px-6 lg:px-8">
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="flex-1 bg-background py-10 px-4 sm:px-6 lg:px-8"
+    >
       <div className="max-w-7xl mx-auto space-y-8">
-        {success && <Alert type="success" message={success} onClose={() => setSuccess("")} />}
-        {error && <Alert type="error" message={error} onClose={() => setError("")} />}
+        {success && (
+          <Alert
+            type="success"
+            message={success}
+            onClose={() => setSuccess("")}
+          />
+        )}
+        {error && (
+          <Alert type="error" message={error} onClose={() => setError("")} />
+        )}
 
         <div className="flex items-center justify-between">
           <Link
@@ -162,7 +193,9 @@ export default function RecipeDetail() {
               {isAdmin && (
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-muted rounded-md font-mono text-xs text-muted-foreground border border-border">
                   <span>Recipe ID:</span>
-                  <strong className="text-foreground select-all">{recipe.id}</strong>
+                  <strong className="text-foreground select-all">
+                    {recipe.id}
+                  </strong>
                 </div>
               )}
 
@@ -175,14 +208,20 @@ export default function RecipeDetail() {
               <div className="flex flex-wrap items-center gap-6 pt-2 text-xs sm:text-sm text-muted-foreground">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-primary/15 text-primary flex items-center justify-center font-bold text-xs">
-                    {(recipe.author?.username || recipe.author?.name || "C").charAt(0).toUpperCase()}
+                    {(recipe.author?.username || recipe.author?.name || "C")
+                      .charAt(0)
+                      .toUpperCase()}
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">
-                      {recipe.author?.name || recipe.author?.username || "Community Chef"}
+                      {recipe.author?.name ||
+                        recipe.author?.username ||
+                        "Community Chef"}
                     </p>
                     {recipe.author?.username && (
-                      <p className="text-[11px] text-muted-foreground">@{recipe.author.username}</p>
+                      <p className="text-[11px] text-muted-foreground">
+                        @{recipe.author.username}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -207,7 +246,10 @@ export default function RecipeDetail() {
               <div className="bg-card border border-border rounded-[10px] p-6 shadow-xs">
                 <ul className="space-y-3">
                   {ingredientsList.map((ingredient, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-foreground/90">
+                    <li
+                      key={idx}
+                      className="flex items-start gap-3 text-sm sm:text-base text-foreground/90"
+                    >
                       <span className="w-2 h-2 rounded-full bg-primary mt-2 shrink-0" />
                       <span>{ingredient}</span>
                     </li>
@@ -241,7 +283,7 @@ export default function RecipeDetail() {
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-[14px] border border-border bg-card shadow-sm">
               <img
-                src={recipe.imageUrl || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c"}
+                src={recipe.imageUrl || NoPicture}
                 alt={recipe.title}
                 className="w-full h-72 sm:h-80 object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -300,14 +342,22 @@ export default function RecipeDetail() {
             {canManage && (
               <Card
                 title={isAdmin ? "Admin Actions" : "Recipe Management"}
-                subtitle={isAdmin ? "Manage recipe status and system moderation" : "Manage and delete your recipe"}
-                headerAction={<FaShieldHalved className="text-rose-600" size={20} />}
+                subtitle={
+                  isAdmin
+                    ? "Manage recipe status and system moderation"
+                    : "Manage and delete your recipe"
+                }
+                headerAction={
+                  <FaShieldHalved className="text-rose-600" size={20} />
+                }
                 className="border-rose-200 bg-rose-50/30"
               >
                 <div className="space-y-4 pt-2">
                   {isAdmin && (
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-foreground">Change Status</label>
+                      <label className="text-xs font-bold text-foreground">
+                        Change Status
+                      </label>
                       <select
                         value={recipe.status}
                         onChange={(e) => handleStatusChange(e.target.value)}
@@ -320,7 +370,9 @@ export default function RecipeDetail() {
                     </div>
                   )}
 
-                  <div className={`pt-2 ${isAdmin ? "border-t border-border" : ""}`}>
+                  <div
+                    className={`pt-2 ${isAdmin ? "border-t border-border" : ""}`}
+                  >
                     <Button
                       variant="destructive"
                       size="md"
@@ -345,6 +397,6 @@ export default function RecipeDetail() {
         recipe={recipe}
         onDelete={handleDeleteRecipe}
       />
-    </div>
+    </motion.div>
   );
 }

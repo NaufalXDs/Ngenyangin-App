@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext.jsx";
 import { getRecipes } from "@/services/api.js";
 import { Button, RecipeCard, RecipeCardSkeleton, Alert } from "@/components";
+import { motion } from "framer-motion";
 import {
   FaBookOpen,
   FaPlus,
@@ -133,11 +134,53 @@ export default function Home() {
           </div>
         ) : (
           <div className="space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: {
+                    staggerChildren: 0.1,
+                  },
+                },
+              }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+            >
               {paginatedRecipes.map((recipe) => (
-                <RecipeCard key={recipe.id} recipe={recipe} />
+                <motion.div
+                  key={recipe.id}
+                  className="h-full"
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.4 },
+                    },
+                  }}
+                >
+                  {/* Mode katalog publik: tanpa status & kotak bahan, dengan penulis + tombol link */}
+                  <RecipeCard
+                    recipe={recipe}
+                    showStatus={false}
+                    showAuthor
+                    showPreview={false}
+                    showPublicLink={false}
+                    actions={
+                      <Link
+                        to={`/recipe/${recipe.slug}`}
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      >
+                        <FaBookOpen size={13} aria-hidden="true" />
+                        <span>See recipe</span>
+                      </Link>
+                    }
+                  />
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             {recipes.length > 0 && (
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border border-border bg-card rounded-[10px] shadow-xs">
