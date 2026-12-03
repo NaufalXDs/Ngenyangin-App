@@ -1,122 +1,128 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
+import Home from './pages/Home.jsx';
+import RecipeDetail from './pages/RecipeDetail.jsx';
+import Login from './pages/auth/Login.jsx';
+import Register from './pages/auth/Register.jsx';
+import MyRecipes from './pages/workspace/MyRecipes.jsx';
+import RecipeReview from './pages/workspace/RecipeReview.jsx';
+import UserManagement from './pages/workspace/UserManagement.jsx';
+import RecipeManagement from './pages/workspace/RecipeManagement.jsx';
+import Account from './pages/Account.jsx';
+import ProtectedRoute from '@/components/auth/ProtectedRoute.jsx';
+import AppLayout from './layouts/AppLayout.jsx';
+import AuthLayout from './layouts/AuthLayout.jsx';
+import WorkspaceLayout from './layouts/WorkspaceLayout.jsx';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AuthLayout />}>
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/register" element={<Register />} />
+          </Route>
 
-      <div className="ticks"></div>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/recipe/:slug" element={<RecipeDetail />} />
+            
+            <Route
+              path="/workspace"
+              element={
+                <ProtectedRoute>
+                  <Navigate to="/workspace/my-recipes" replace />
+                </ProtectedRoute>
+              }
+            />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <Route element={<WorkspaceLayout />}>
+              <Route
+                path="/workspace/summary"
+                element={
+                  <ProtectedRoute>
+                    <Navigate to="/workspace/my-recipes" replace />
+                  </ProtectedRoute>
+                }
+              />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+              <Route
+                path="/workspace/my-recipes"
+                element={
+                  <ProtectedRoute>
+                    <MyRecipes />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/workspace/review"
+                element={
+                  <ProtectedRoute allowedRoles={['REVIEWER', 'ADMIN']}>
+                    <RecipeReview />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/workspace/users"
+                element={
+                  <ProtectedRoute allowedRoles={['ADMIN']}>
+                    <UserManagement />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/workspace/recipes"
+                element={
+                  <ProtectedRoute allowedRoles={['ADMIN']}>
+                    <RecipeManagement />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+
+            <Route
+              path="/account"
+              element={
+                <ProtectedRoute>
+                  <Account />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <Navigate to="/workspace/users" replace />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <Navigate to="/workspace/users" replace />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/recipes"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <Navigate to="/workspace/recipes" replace />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
 }
-
-export default App
