@@ -20,7 +20,7 @@ export default function Button({
     primary: "bg-primary text-primary-foreground hover:opacity-90 hover:scale-[1.02] shadow-sm",
     secondary: "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:scale-[1.02]",
     outline: "bg-background text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-[1.02]",
-    destructive: "bg-destructive text-background hover:bg-destructive/80 hover:text-foreground hover:scale-[1.02]",
+    destructive: "bg-destructive text-background hover:bg-destructive/80 hover:scale-[1.02]",
     ghost: "border-transparent bg-transparent text-foreground hover:bg-primary hover:text-primary-foreground hover:scale-[1.02]",
   };
 
