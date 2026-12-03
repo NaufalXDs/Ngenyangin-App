@@ -66,8 +66,8 @@ export default function WorkspaceLayout({ children }) {
 
   return (
     <div className="flex flex-1 flex-col w-full bg-orange-50/40">
-      <div className="max-w-full px-4 sm:px-8 py-3 w-full space-y-6">
-        <div className="flex flex-wrap items-center gap-2.5 pb-4 border-b border-gray-200">
+      <div className="sticky top-18.25 z-40 bg-orange-50/95 backdrop-blur-md px-4 sm:px-8 py-3 w-full border-b border-border shadow-xs transition-all">
+        <div className="flex flex-wrap items-center gap-2.5">
           {tabs
             .filter((t) => t.show)
             .map((tab) => {
@@ -86,7 +86,9 @@ export default function WorkspaceLayout({ children }) {
               );
             })}
         </div>
+      </div>
 
+      <div className="max-w-full px-4 sm:px-8 py-6 w-full">
         <div className="w-full">{children || <Outlet />}</div>
       </div>
     </div>

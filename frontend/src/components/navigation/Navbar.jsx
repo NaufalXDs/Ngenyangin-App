@@ -10,7 +10,7 @@ export default function Navbar({ variant = "default", centerContent, children, c
   return (
     <header
       id="navbar"
-      className={`relative z-50 mx-auto mt-1 flex flex-row w-full max-w-full items-center bg-white py-3 shadow-sm shadow-gray-400/30 backdrop-blur-md ${variants[variant] || variants.default} ${className}`}
+      className={`sticky top-0 z-50 mx-auto flex flex-row w-full max-w-full items-center bg-white/95 py-3 shadow-sm shadow-gray-400/30 backdrop-blur-md transition-all duration-200 ${variants[variant] || variants.default} ${className}`}
     >
       <Link to="/" aria-label="Ngenyangin - beranda" className="flex items-center shrink-0">
         <img
